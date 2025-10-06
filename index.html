@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="https://anders0825.github.io/favicon_host/favicon_w.png"
+      type="image/favicon"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <script src="index.js" defer></script>
+    <title>061025_javascript_innlevering</title>
+  </head>
+  <body>
+    <header class="doc-edge">
+      <h1>DOM Manipulation</h1>
+      <p>Javascript Basic Oppgave 4</p>
+    </header>
+    <main>
+      <div id="style-container">
+        <section class="concept" id="color-section">
+          <h2>Bg - Randomizer</h2>
+          <div id="color-btn-container">
+            <button class="bg-btn" id="rnd-bg-btn">BG - Random</button>
+            <button class="bg-btn" id="reset-btn">BG - Reset</button>
+          </div>
+        </section>
+        <section class="concept" id="font-section">
+          <h2>Font - Changer</h2>
+          <div id="font-radio-container">
+            <div>
+              <input
+                type="radio"
+                name="font"
+                id="monospace"
+                value="monospace"
+              />
+              <label for="monospace">Monospace</label>
+            </div>
+            <div>
+              <input type="radio" name="font" id="arial" value="arial" />
+              <label for="arial">Arial</label>
+            </div>
+            <div>
+              <input type="radio" name="font" id="cursive" value="cursive" />
+              <label for="cursive">Cursive</label>
+            </div>
+            <div>
+              <input
+                type="radio"
+                name="font"
+                id="segoe-ui"
+                value="Segoe Ui"
+                checked
+              />
+              <label for="segoe-ui">Segoe UI (default)</label>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="concept" id="product-section">
+        <h2>Product Card - Generator</h2>
+        <form>
+          <input
+            type="text"
+            name="product"
+            class="product-input"
+            id="product-name"
+            placeholder="Product Name ... (required)"
+            required
+          />
+          <input
+            type="text"
+            name="product"
+            class="product-input"
+            id="product-price"
+            placeholder="Product Price ... (required)"
+            required
+          />
+          <input
+            type="file"
+            name="product"
+            class="product-input"
+            id="product-img"
+            accept="image/*"
+          />
+          <input id="product-btn" type="submit" value="Generate Product Card" />
+        </form>
+        <div id="multiple-container">
+          <p>Make a multiple Template Cards:</p>
+          <input
+            id="multiple-input"
+            type="number"
+            max="10"
+            min="0"
+            placeholder="Max 10"
+          />
+          <input
+            class="multiple-btn"
+            id="multiple-btn"
+            type="submit"
+            value="Generate Multiple"
+          />
+          <button class="multiple-btn" id="clear-product-btn">
+            Clear All Cards
+          </button>
+        </div>
+      </section>
+      <section id="catalog-section">
+        <h2>Product Catalog:</h2>
+        <section id="product-catalog"></section>
+      </section>
+    </main>
+    <section id="javascript-section">
+      <h2>index.js:</h2>
+      <pre><code id="code-pre"></code></pre>
+    </section>
+    <footer class="doc-edge">
+      <p>Javascript Basic Oppgave 4: DOM Manipulation</p>
+    </footer>
+  </body>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      fetch("index.js")
+        .then((fileContent) => fileContent.text())
+        .then((fileContentString) => {
+          document.getElementById("code-pre").textContent = fileContentString;
+        });
+    });
+    /* 
+    fetch() returns a Promise that resolves to a "Response object" containing all the RAW contents of index.js
+    .then the "Response object" (response) gets read and turned into a string response.text()
+    .then((response) => response.text()) returns a Promise that resolves into a string
+    .then the code-block's textContent = response.text()(code) 
+     /
+    console.log(fetch("index.js").then((fileContent) => fileContent.text())); // String of the entire Contents index.js
+    /*
+     - "load" -> when whole page (HTML, scripts, CSS, ...) is fully loaded 
+     - "DOMContentLoaded" -> when only the HTML is "parsed" 
+          => (faster than load; does not wait for images, stylesheets, or other external resources)
+    */
+  </script>
+</html>
